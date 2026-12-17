@@ -1,0 +1,12 @@
+{
+  "name": "claude-inlaybits",
+  "owner": { "name": "InlayBits" },
+  "metadata": { "description": "Lightweight interface enhancements for Claude Code." },
+  "plugins": [
+    {
+      "name": "agent-model-badge",
+      "source": "./mods/agent-model-badge",
+      "description": "Compact model and effort badges in native agent rows."
+    }
+  ]
+}

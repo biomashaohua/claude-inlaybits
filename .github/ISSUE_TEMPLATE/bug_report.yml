@@ -1,0 +1,16 @@
+name: Bug report
+description: Report an unexpected agent badge or terminal behavior.
+body:
+  - type: input
+    id: versions
+    attributes:
+      label: Claude Code version, plugin version and terminal
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Steps, expected result and actual result
+      description: Use synthetic examples. Remove credentials, private paths and conversation content.
+    validations:
+      required: true

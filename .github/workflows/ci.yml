@@ -1,0 +1,31 @@
+name: Plugin checks
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        cli: ['2.1.348', 'latest']
+    continue-on-error: ${{ matrix.cli == 'latest' }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm install --global @anthropic-ai/claude-code@${{ matrix.cli }}
+      - name: Validate marketplace and plugin references
+        run: |
+          claude --version
+          claude plugin validate . --strict
+          jq -e --slurpfile plugin mods/agent-model-badge/.claude-plugin/plugin.json '
+            .name == "claude-inlaybits" and any(.plugins[];
+              .source == "./mods/agent-model-badge" and .name == $plugin[0].name and (has("version") | not))
+          ' .claude-plugin/marketplace.json
+      - run: claude plugin validate mods/agent-model-badge --strict
+      - run: claude plugin test mods/agent-model-badge

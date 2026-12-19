@@ -4,7 +4,7 @@
 
 ## Agent Model Badge
 
-See the requested model tier and effort next to each live progress summary. The mod adds no panel, status line, or settings.
+See the logical model tier and effort next to each live progress summary. The mod adds no panel, status line, or settings.
 
 ![Two general-purpose agents in Claude Code: Haiku with low effort [H·l] and Sonnet with high effort [S·h]](docs/img/agent-model-badge.png)
 
@@ -30,10 +30,10 @@ Reload plugins or restart Claude Code. To try a checkout instead, run `claude --
 
 | Position | Letters |
 | --- | --- |
-| Model | `F` Fable, `O` Opus, `S` Sonnet, `H` Haiku, `I` inherited but unresolved |
+| Model | `F` Fable, `O` Opus, `S` Sonnet, `H` Haiku, `I` confirmed inheritance with unknown tier |
 | Effort | `l` low, `m` medium, `h` high, `x` xhigh, `M` max |
 
-`-` means unknown. Two unknowns leave the original row untouched. A fork follows a known parent's requested tier. The badge does not identify a provider's backing model. Effort comes from the latest request that began receiving a response, falling back to the agent's configuration. It can change after launch. See [behavior](mods/agent-model-badge/README.md) and [compatibility](docs/compatibility.md).
+`-` means unknown. Two unknowns leave the original row untouched. The latest request takes priority over the current agent model and launch tier. Provider IDs are matched against the four configured model defaults, never displayed. Shared IDs show the highest matching tier (`F` > `O` > `S` > `H`), not necessarily the requested alias. Effort comes from the latest request that began receiving a response, falling back to the agent's configuration. It can change after launch. See [behavior](mods/agent-model-badge/README.md) and [compatibility](docs/compatibility.md).
 
 ## Manage an installation
 
@@ -53,6 +53,6 @@ claude plugin uninstall agent-model-badge@claude-inlaybits
 
 ## Privacy
 
-The mod stores only agent IDs and single-letter tiers in session state. It passes spawn events through without inspecting prompts, changing model selection, or saving summaries. No network calls, file scans, shell commands, environment lookups, additional model requests, or background processes. The host manages its own plugin downloads and cache.
+The mod stores only agent IDs and single-letter tiers in session state. It passes spawn events through without inspecting prompts, changing model selection, or saving summaries. It reads only the four `ANTHROPIC_DEFAULT_{FABLE,OPUS,SONNET,HAIKU}_MODEL` variables. No network calls, file scans, shell commands, additional model requests, or background processes. The host manages its own plugin downloads and cache.
 
 [Contributing](CONTRIBUTING.md) · [Changelog](CHANGELOG.md) · [MIT license](LICENSE)

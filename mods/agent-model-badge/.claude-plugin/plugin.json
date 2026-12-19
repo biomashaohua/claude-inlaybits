@@ -1,6 +1,6 @@
 {
   "name": "agent-model-badge",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Show model and effort badges without replacing live agent summaries.",
   "author": { "name": "InlayBits Contributors" },
   "license": "MIT",
